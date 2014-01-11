@@ -1,6 +1,6 @@
 # Worklists and Searching
 
-The result of a worklist or a search query is controlled by the Marty SearchController bean which extends the Imixs Workflow WorklistController class. The Marty SearchController is a session scoped backing bean providing mechanisms for performing a JPQL query as also a Lucene search. There for the Marty SearchController provides two ItemCollections to define a custom searchfilter or a custom queryfilter. These ItemCollections can be used to provide filter attributes.
+The result of a worklist or a search query is controlled by the Marty SearchController bean which extends the Imixs Workflow WorklistController class. The Marty SearchController is a session scoped backing bean providing mechanisms for performing a JPQL query as also a Lucene search. The SearchController provides a ItemCollection called searchfilter to be used to provide filter attributes.
 
 The ViewResult is computed by a custom IViewHandler implemented as a inner class of the Marty SearchController. Depending on the provided attributes the Marty SearchController decides if a JPQL or a Lucene search is triggered. The queries for both are computed by a IQueryBuilder included in the Marty WorklistController .
 
