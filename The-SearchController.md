@@ -36,7 +36,7 @@ private WorklistController worklistController;
  worklistController.setQueryBuilder(new MyCustomQueryBuilder())
 }
 ...
-protected class MyCustomQueryBuilder implements IQueryBuilder {
+protected class MyCustomQueryBuilder implements IQueryBuilder { 
  
  @Override
  public String getSearchQuery(ItemCollection searchFilter) {
