@@ -27,33 +27,30 @@ You can provide a custom QueryBuilder to adapt the behavior of a search result .
 This is an example how to adapt the QueryBuilder
 
 
-Das ist code
-
-`
+```java
 ....
 @Inject
 private WorklistController worklistController;
- 
-public MyController() {
-super();       
-worklistController.setQueryBuilder(new MyCustomQueryBuilder())
+ public MyController() {
+ super();       
+ worklistController.setQueryBuilder(new MyCustomQueryBuilder())
 }
 ...
 protected class MyCustomQueryBuilder implements IQueryBuilder {
  
-@Override
-public String getSearchQuery(ItemCollection searchFilter) {
-String sSearchTerm = "";
+ @Override
+ public String getSearchQuery(ItemCollection searchFilter) {
+   String sSearchTerm = "";
  
-Date date = searchFilter.getItemValueDate("datdate");
-....
-return sSearchTerm;
- 
- 
+   Date date = searchFilter.getItemValueDate("datdate");
+   ....
+   return sSearchTerm;
+ }
+
+ public String getJPQLStatement(ItemCollection queryFilter) {
+  String sQuery = "SELECT DISTINCT wi FROM Entity AS wi ";
+  .....
+  return sQuery;
+ }
 }
-public String getJPQLStatement(ItemCollection queryFilter) {
-String sQuery = "SELECT DISTINCT wi FROM Entity AS wi ";
-.....
-return sQuery;
-}
-}`
+```
