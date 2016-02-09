@@ -25,3 +25,10 @@ maven command:
     mvn release:prepare
 
 Finally remove the maven release prepare and backup pom files and push the udpated pom.xml to GitHub
+
+
+##Deploy Artifacts on GitHub
+The GitHub repo 'imixs-mvn-repo' provides a maven repository holding the releases for the marty project. 
+To deploy martry into the GitHub repo just call:
+
+    mvn clean deploy 
