@@ -19,15 +19,26 @@ To create a new release follow these steps:
 4. Run tests on the master branch. Run all the tests. If one or more fail, fix them first.
 5. Release the current snaptshot release (see below)
 
+###1. Prepare new Relase 
+
 maven command: 
 
     mvn clean
     mvn release:prepare
 
+###2. In Case of a failure
+ 
+If a problem occurs changes on the pom.xml files were already be comited into your local repository. To undo this commit triggered by maven you can use the following git command
+
+   git reset --hard HEAD~1
+
+Verify your local git workspace. It could happen that maven also had added some version files which mybe should be removed manually.
+
+###3. Clean Up Backup pom files
 Finally remove the maven release prepare and backup pom files and push the udpated pom.xml to GitHub
 
 
-##Deploy Artifacts on GitHub
+###4.Deploy Artifacts on GitHub
 The GitHub repo 'imixs-mvn-repo' provides a maven repository holding the releases for the marty project. 
 To deploy martry into the GitHub repo switch to the latest tag version and call the maven command:
 
