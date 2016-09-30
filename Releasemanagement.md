@@ -30,7 +30,7 @@ maven command:
  
 If a problem occurs changes on the pom.xml files were already be comited into your local repository. To undo this commit triggered by maven you can use the following git command
 
-   git reset --hard HEAD~1
+    git reset --hard HEAD~1
 
 Verify your local git workspace. It could happen that maven also had added some version files which mybe should be removed manually.
 
