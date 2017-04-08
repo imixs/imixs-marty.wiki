@@ -10,7 +10,7 @@ The current development release is located in the master branch. If a version is
 A new release may not contain any snapshot dependencies from imixs-workflow components!
 Patches of an already release version are managed in a release branch with the major and minor version number. 
 
-#Create a release manually
+# Create a release manually
 To create a new release follow these steps:
 
 1. Switch into the master branch
@@ -19,14 +19,14 @@ To create a new release follow these steps:
 4. Run tests on the master branch. Run all the tests. If one or more fail, fix them first.
 5. Release the current snaptshot release (see below)
 
-###1. Prepare new Relase 
+### 1. Prepare new Relase 
 
 maven command: 
 
     mvn clean
     mvn release:prepare
 
-###2. In Case of a failure
+### 2. In Case of a failure
  
 If a problem occurs changes on the pom.xml files were already be comited into your local repository. To undo this commit triggered by maven you can use the following git command
 
@@ -34,11 +34,11 @@ If a problem occurs changes on the pom.xml files were already be comited into yo
 
 Verify your local git workspace. It could happen that maven also had added some version files which mybe should be removed manually.
 
-###3. Clean Up Backup pom files
+### 3. Clean Up Backup pom files
 Finally remove the maven release prepare and backup pom files and push the udpated pom.xml to GitHub
 
 
-###4.Deploy Artifacts on GitHub
+### 4.Deploy Artifacts on GitHub
 The GitHub repo 'imixs-mvn-repo' provides a maven repository holding the releases for the marty project. 
 To deploy martry into the GitHub repo switch to the latest tag version and call the maven command:
 
