@@ -23,13 +23,13 @@ To create a new release follow these steps:
 
 maven command: 
 
-    mvn clean
-    mvn release:prepare
+    mvn release:clean release:prepare -DautoVersionSubmodules=true -Dusername=GITHUB_USERID -Dpassword=GITHUB_PASSWORD
 
 ### 2. In Case of a failure
  
 If a problem occurs changes on the pom.xml files were already be comited into your local repository. To undo this commit triggered by maven you can use the following git command
 
+    mvn release:rollback
     git reset --hard HEAD~1
 
 Verify your local git workspace. It could happen that maven also had added some version files which mybe should be removed manually.
